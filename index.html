@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TaskFlow — Premium Task Manager</title>
+<link rel="shortcut icon" href="image.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+  
+/* ============================================================
+   TASKFLOW PREMIUM — 1000-LINE CSS
+   ============================================================ */
+
+/* 1. RESET & BOX MODEL
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. CSS CUSTOM PROPERTIES — DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Brand Colors */
+  --indigo:        #4F46E5;
+  --indigo-light:  #818CF8;
+  --indigo-dark:   #3730A3;
+  --indigo-glow:   rgba(79,70,229,0.35);
+  --indigo-subtle: rgba(79,70,229,0.12);
+
+  /* Accent Colors */
+  --violet:        #7C3AED;
+  --violet-light:  #A78BFA;
+  --violet-glow:   rgba(124,58,237,0.3);
+
+  /* Semantic Colors */
+  --emerald:       #10B981;
+  --emerald-light: #34D399;
+  --emerald-glow:  rgba(16,185,129,0.25);
+  --emerald-bg:    rgba(16,185,129,0.10);
+
+  --rose:          #F43F5E;
+  --rose-light:    #FB7185;
+  --rose-glow:     rgba(244,63,94,0.25);
+  --rose-bg:       rgba(244,63,94,0.10);
+
+  --amber:         #F59E0B;
+  --amber-light:   #FCD34D;
+  --amber-glow:    rgba(245,158,11,0.25);
+  --amber-bg:      rgba(245,158,11,0.10);
+
+  --sky:           #0EA5E9;
+  --sky-light:     #38BDF8;
+
+  /* Background Layers */
+  --bg:            #0B0B14;
+  --bg2:           #111120;
+  --bg3:           #161628;
+  --bg4:           #1C1C32;
+
+  /* Card Surfaces */
+  --card:          #18182A;
+  --card2:         #1F1F36;
+  --card3:         #252543;
+  --card-hover:    #212138;
+
+  /* Borders */
+  --border:        rgba(255,255,255,0.06);
+  --border2:       rgba(255,255,255,0.10);
+  --border3:       rgba(255,255,255,0.16);
+  --border-focus:  rgba(129,140,248,0.6);
+
+  /* Text */
+  --txt:           #F0EFF8;
+  --txt2:          #A8A4C8;
+  --txt3:          #6B6888;
+  --txt4:          #3F3D5C;
+
+  /* Gradients */
+  --grad-brand:    linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+  --grad-brand2:   linear-gradient(135deg, #4338CA 0%, #7C3AED 100%);
+  --grad-emerald:  linear-gradient(135deg, #059669 0%, #10B981 100%);
+  --grad-rose:     linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
+  --grad-amber:    linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+  --grad-dark:     linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+  --grad-card:     linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+  --grad-shine:    linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+
+  /* Shadows */
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:     0 4px 12px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.4);
+  --shadow-lg:     0 10px 30px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.5);
+  --shadow-xl:     0 20px 50px rgba(0,0,0,0.7), 0 8px 20px rgba(0,0,0,0.6);
+  --shadow-brand:  0 4px 20px var(--indigo-glow);
+  --shadow-emerald:0 4px 16px var(--emerald-glow);
+  --shadow-rose:   0 4px 16px var(--rose-glow);
+  --shadow-card:   0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+
+  /* Radius */
+  --r-xs:  4px;
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+  --r-2xl: 28px;
+  --r-full:9999px;
+
+  /* Spacing */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Typography */
+  --font-sans:  'Sora', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+  --font-display:'Playfair Display', serif;
+
+  /* Font Sizes */
+  --fs-2xs: 10px;
+  --fs-xs:  11px;
+  --fs-sm:  12px;
+  --fs-base:14px;
+  --fs-md:  15px;
+  --fs-lg:  16px;
+  --fs-xl:  18px;
+  --fs-2xl: 22px;
+  --fs-3xl: 28px;
+  --fs-4xl: 36px;
+
+  /* Transitions */
+  --t-fast:   0.12s ease;
+  --t-base:   0.2s ease;
+  --t-slow:   0.35s ease;
+  --t-spring: 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* 3. BASE ELEMENT STYLES
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* 4. SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card3);
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--txt4);
+}
+
+/* 5. SELECTION
+   ============================================================ */
+::selection {
+  background: var(--indigo-subtle);
+  color: var(--indigo-light);
+}
+
+/* 6. FOCUS STYLES
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--indigo-light);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* 7. SCREEN MANAGEMENT
+   ============================================================ */
+.screen {
+  display: none;
+}
+.screen.active {
+  display: block;
+}
+
+/* 8. ACCESSIBILITY
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 9. ANIMATED BACKGROUND — NOISE TEXTURE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(79,70,229,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(124,58,237,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* 10. PAGE LAYOUT
+   ============================================================ */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* 11. LOAD SCREEN
+   ============================================================ */
+#loadScreen .page {
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.load-spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--indigo-light);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.load-text {
+  font-size: var(--fs-sm);
+  color: var(--txt3);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: pulse 1.5s ease infinite;
+}
+
+/* 12. AUTH SCREEN LAYOUT
+   ============================================================ */
+.login-wrap {
+  width: 100%;
+  max-width: 400px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+/* 13. BRAND LOGO
+   ============================================================ */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: 2.25rem;
+  justify-content: center;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--grad-brand);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-brand);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.brand-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-shine);
+}
+.brand-icon i {
+  font-size: 22px;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-name {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--txt);
+}
+.brand-name span {
+  color: var(--indigo-light);
+}
+.brand-tagline {
+  font-size: var(--fs-xs);
+  color: var(--txt3);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-left: 2px;
+}
+
+/* 14. AUTH CARD
+   ============================================================ */
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-2xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-xl), var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(129,140,248,0.4), transparent);
+}
+
+/* 15. AUTH TABS
+   ============================================================ */
+.tabs {
+  display: flex;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 3px;
+  margin-bottom: 1.5rem;
+  gap: 3px;
+}
+
+.tab {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: var(--fs-sm);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  color: var(--txt3);
+  transition: all var(--t-base);
+  letter-spacing: 0.2px;
+}
+.tab:hover:not(.active) {
+  color: var(--txt2);
+  background: rgba(255,255,255,0.04);
+}
+.tab.active {
+  background: var(--indigo);
+  color: #fff;
+  box-shadow: var(--shadow-brand);
+  font-weight: 600;
+}
+
+/* 16. FORM FIELDS
+   ============================================================ */
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--txt3);
+  margin-bottom: 7px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-wrap > .field-icon {
+  position: absolute;
+  left: 13px;
+  font-size: 16px;
+  color: var(--txt4);
+  pointer-events: none;
+  z-index: 1;
+  transition: color var(--t-base);
+}
+
+.field-wrap:focus-within > .field-icon {
+  color: var(--indigo-light);
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  outline: none;
+  transition: border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+}
+.field input:focus {
+  border-color: var(--border-focus);
+  background: var(--bg3);
+  box-shadow: 0 0 0 3px var(--indigo-subtle);
+}
+.field input::placeholder {
+  color: var(--txt4);
+}
+.field input:not(:placeholder-shown) {
+  background: var(--bg3);
+}
+
+/* 17. FIELD STATE INDICATORS
+   ============================================================ */
+.field-hint {
+  font-size: var(--fs-2xs);
+  color: var(--txt4);
+  margin-top: 5px;
+  padding-left: 2px;
+}
+
+.field-valid input {
+  border-color: rgba(16,185,129,0.4);
+}
+.field-error input {
+  border-color: rgba(244,63,94,0.4);
+  box-shadow: 0 0 0 3px var(--rose-bg);
+}
+
+/* 18. PASSWORD EYE BUTTON
+   ============================================================ */
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--txt4);
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--t-base), background var(--t-base);
+  z-index: 1;
+}
+.eye-btn:hover {
+  color: var(--txt2);
+  background: rgba(255,255,255,0.06);
+}
+.eye-btn i {
+  font-size: 15px;
+  line-height: 1;
+  display: block;
+}
+
+/* 19. MESSAGE BOXES
+   ============================================================ */
+.err-box {
+  display: none;
+  background: var(--rose-bg);
+  border: 1px solid rgba(244,63,94,0.25);
+  border-radius: var(--r-sm);
+  padding: 10px 13px;
+  font-size: var(--fs-sm);
+  color: var(--rose-light);
+  margin-bottom: 1rem;
+  animation: shakeX 0.4s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.err-box.hidden { display: none !important; }
+.err-box i { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.ok-box {
+  display: none;
+  background: var(--emerald-bg);
+  border: 1px solid rgba(16,185,129,0.25);
+  border-radius: var(--r-sm);
+  padding: 10px 13px;
+  font-size: var(--fs-sm);
+  color: var(--emerald-light);
+  margin-bottom: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+.ok-box.hidden { display: none !important; }
+
+/* 20. PRIMARY BUTTON
+   ============================================================ */
+.btn-main {
+  width: 100%;
+  padding: 13px 20px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  background: var(--grad-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity var(--t-base), transform var(--t-fast), box-shadow var(--t-base);
+  box-shadow: var(--shadow-brand);
+  position: relative;
+  overflow: hidden;
+}
+.btn-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-shine);
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+.btn-main:hover {
+  opacity: 0.92;
+  box-shadow: 0 6px 24px var(--indigo-glow);
+}
+.btn-main:hover::before { opacity: 1; }
+.btn-main:active { transform: scale(0.98); }
+.btn-main:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-main i { font-size: 16px; }
+
+/* 21. SECONDARY BUTTON
+   ============================================================ */
+.btn-secondary {
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  background: none;
+  color: var(--txt2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--t-base);
+}
+.btn-secondary:hover {
+  border-color: var(--border3);
+  color: var(--txt);
+  background: rgba(255,255,255,0.04);
+}
+
+/* 22. ICON BUTTON
+   ============================================================ */
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  color: var(--txt3);
+  cursor: pointer;
+  transition: all var(--t-base);
+}
+.btn-icon:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--txt2);
+  border-color: var(--border3);
+}
+
+/* 23. DIVIDER
+   ============================================================ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 1.25rem 0;
+  color: var(--txt4);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* 24. HINT TEXT
+   ============================================================ */
+.hint {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--txt4);
+  margin-top: var(--sp-4);
+  line-height: 1.5;
+}
+.hint span {
+  color: var(--indigo-light);
+  cursor: pointer;
+  font-weight: 500;
+  transition: color var(--t-base);
+}
+.hint span:hover { color: var(--violet-light); }
+
+/* 25. PASSWORD STRENGTH INDICATOR
+   ============================================================ */
+.pwd-strength {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+}
+.pwd-bar {
+  height: 2px;
+  flex: 1;
+  background: var(--border2);
+  border-radius: var(--r-full);
+  transition: background var(--t-base);
+}
+.pwd-bar.weak   { background: var(--rose); }
+.pwd-bar.medium { background: var(--amber); }
+.pwd-bar.strong { background: var(--emerald); }
+
+/* 26. APP WRAPPER
+   ============================================================ */
+.app-wrap {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* 27. TOP BAR
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.5rem;
+  background: rgba(24,24,42,0.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.topbar-left .brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+}
+.topbar-left .brand-icon i { font-size: 15px; }
+
+.topbar-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--txt);
+}
+
+/* 28. TOP BAR RIGHT SECTION
+   ============================================================ */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* 29. USER CHIP
+   ============================================================ */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 5px 10px 5px 5px;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-full);
+  transition: border-color var(--t-base);
+}
+.user-chip:hover { border-color: var(--border3); }
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-brand);
+  flex-shrink: 0;
+}
+
+.user-chip .username {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--txt2);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 30. LOGOUT BUTTON
+   ============================================================ */
+.logout-btn {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-full);
+  color: var(--txt3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--t-base);
+  letter-spacing: 0.2px;
+}
+.logout-btn:hover {
+  border-color: rgba(244,63,94,0.4);
+  color: var(--rose-light);
+  background: var(--rose-bg);
+}
+.logout-btn i { font-size: 13px; }
+
+/* 31. APP BODY
+   ============================================================ */
+.app-body {
+  padding: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+}
+
+/* 32. WELCOME HEADER
+   ============================================================ */
+.welcome-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.welcome-greeting {
+  font-size: var(--fs-xs);
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.welcome-name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--txt);
+  letter-spacing: -0.5px;
+}
+
+.welcome-name span {
+  color: var(--indigo-light);
+}
+
+/* 33. STATS ROW
+   ============================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+/* 34. STAT CARD
+   ============================================================ */
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--t-base), transform var(--t-base);
+}
+.stat:hover {
+  border-color: var(--border2);
+  transform: translateY(-1px);
+}
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: var(--r-full) var(--r-full) 0 0;
+}
+.stat:nth-child(1)::before { background: var(--grad-brand); }
+.stat:nth-child(2)::before { background: var(--grad-emerald); }
+.stat:nth-child(3)::before { background: var(--grad-amber); }
+
+.stat-n {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 4px;
+  transition: transform var(--t-spring);
+}
+.stat-n.pop { animation: pop 0.3s var(--t-spring); }
+
+.stat:nth-child(1) .stat-n { color: var(--indigo-light); }
+.stat:nth-child(2) .stat-n { color: var(--emerald-light); }
+.stat:nth-child(3) .stat-n { color: var(--amber-light); }
+
+.stat-l {
+  font-size: var(--fs-2xs);
+  color: var(--txt3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* 35. PROGRESS BAR
+   ============================================================ */
+.progress-section {
+  margin-bottom: 1.25rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.progress-text {
+  font-size: var(--fs-xs);
+  color: var(--txt3);
+  font-weight: 500;
+}
+
+.progress-pct {
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+  color: var(--emerald-light);
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--card3);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--grad-emerald);
+  border-radius: var(--r-full);
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px var(--emerald-glow);
+}
+
+/* 36. ADD TASK ROW
+   ============================================================ */
+.add-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  transition: border-color var(--t-base), box-shadow var(--t-base);
+}
+.add-card:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--indigo-subtle);
+}
+
+.add-card input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  outline: none;
+  min-width: 0;
+}
+.add-card input::placeholder { color: var(--txt4); }
+
+.add-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border2);
+  flex-shrink: 0;
+}
+
+/* 37. PRIORITY SELECT
+   ============================================================ */
+.pri-sel {
+  background: none;
+  border: none;
+  color: var(--txt2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.pri-sel option { background: var(--card2); }
+
+/* 38. ADD BUTTON
+   ============================================================ */
+.add-btn {
+  padding: 9px 16px;
+  background: var(--indigo);
+  border: none;
+  border-radius: var(--r-sm);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background var(--t-base), transform var(--t-fast), box-shadow var(--t-base);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-brand);
+}
+.add-btn:hover {
+  background: var(--violet);
+  box-shadow: var(--shadow-brand);
+}
+.add-btn:active { transform: scale(0.97); }
+.add-btn i { font-size: 14px; }
+
+/* 39. FILTER ROW
+   ============================================================ */
+.filter-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* 40. FILTER PILLS
+   ============================================================ */
+.fp {
+  padding: 5px 13px;
+  border-radius: var(--r-full);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--txt3);
+  cursor: pointer;
+  transition: all var(--t-base);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.fp:hover {
+  border-color: var(--indigo-light);
+  color: var(--indigo-light);
+  background: var(--indigo-subtle);
+}
+.fp.on {
+  background: var(--indigo);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--shadow-brand);
+}
+
+/* 41. FILTER COUNT BADGE
+   ============================================================ */
+.fp .count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--r-full);
+  font-size: 9px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+.fp:not(.on) .count { background: var(--card3); }
+
+/* 42. TASK LIST CONTAINER
+   ============================================================ */
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* 43. TASK ITEM
+   ============================================================ */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: border-color var(--t-base), background var(--t-base), transform var(--t-fast), box-shadow var(--t-base);
+  cursor: default;
+  animation: slideIn 0.2s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+.task::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background var(--t-base);
+}
+.task:hover {
+  border-color: var(--border2);
+  background: var(--card-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 44. TASK PRIORITY LEFT BORDER
+   ============================================================ */
+.task.pri-high::before { background: var(--rose); }
+.task.pri-mid::before  { background: var(--amber); }
+.task.pri-low::before  { background: var(--emerald); }
+
+/* 45. DONE TASK STATE
+   ============================================================ */
+.task.done {
+  opacity: 0.55;
+}
+.task.done .task-text {
+  text-decoration: line-through;
+  color: var(--txt3);
+}
+.task.done::before { background: var(--txt4) !important; }
+
+/* 46. TASK CHECKBOX
+   ============================================================ */
+.ck {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--txt4);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--t-spring);
+}
+.ck:hover {
+  border-color: var(--emerald);
+  background: var(--emerald-bg);
+  transform: scale(1.1);
+}
+.task.done .ck {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-emerald);
+}
+.ck i {
+  font-size: 11px;
+  color: #fff;
+  display: none;
+}
+.task.done .ck i { display: block; }
+
+/* 47. TASK TEXT
+   ============================================================ */
+.task-text {
+  flex: 1;
+  font-size: var(--fs-base);
+  color: var(--txt);
+  font-weight: 400;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* 48. TASK METADATA
+   ============================================================ */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.task-tag {
+  font-size: var(--fs-2xs);
+  font-family: var(--font-mono);
+  color: var(--txt3);
+  background: var(--bg2);
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  letter-spacing: 0.2px;
+}
+
+/* 49. PRIORITY BADGE
+   ============================================================ */
+.pri-badge {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: var(--r-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.pri-high { background: var(--rose-bg); color: var(--rose-light); border: 1px solid rgba(244,63,94,0.2); }
+.pri-mid  { background: var(--amber-bg); color: var(--amber-light); border: 1px solid rgba(245,158,11,0.2); }
+.pri-low  { background: var(--emerald-bg); color: var(--emerald-light); border: 1px solid rgba(16,185,129,0.2); }
+
+/* 50. PRIORITY DOT (for task item)
+   ============================================================ */
+.priority-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-high { background: var(--rose); box-shadow: 0 0 5px var(--rose-glow); }
+.dot-mid  { background: var(--amber); box-shadow: 0 0 5px var(--amber-glow); }
+.dot-low  { background: var(--emerald); box-shadow: 0 0 5px var(--emerald-glow); }
+
+/* 51. DELETE BUTTON
+   ============================================================ */
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--txt4);
+  padding: 5px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--t-base);
+  opacity: 0;
+  flex-shrink: 0;
+}
+.task:hover .del-btn { opacity: 1; }
+.del-btn:hover {
+  color: var(--rose-light);
+  background: var(--rose-bg);
+}
+.del-btn i { font-size: 14px; }
+
+/* 52. EMPTY STATE
+   ============================================================ */
+.empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--txt4);
+  animation: fadeIn 0.3s ease;
+}
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+.empty-icon i {
+  font-size: 26px;
+  color: var(--txt4);
+}
+.empty-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--txt3);
+  margin-bottom: 4px;
+}
+.empty-sub {
+  font-size: var(--fs-sm);
+  color: var(--txt4);
+}
+
+/* 53. TOAST NOTIFICATION
+   ============================================================ */
+.toast-wrap {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--txt2);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+  pointer-events: all;
+}
+.toast-success { border-color: rgba(16,185,129,0.3); color: var(--emerald-light); }
+.toast-error   { border-color: rgba(244,63,94,0.3); color: var(--rose-light); }
+.toast i { font-size: 14px; }
+
+/* 54. BADGE / CHIP
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.badge-brand {
+  background: var(--indigo-subtle);
+  color: var(--indigo-light);
+  border: 1px solid rgba(79,70,229,0.2);
+}
+
+/* 55. SECTION LABEL
+   ============================================================ */
+.section-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--txt4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* 56. PANEL / ASIDE CARD
+   ============================================================ */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.panel-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--txt2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 57. TOOLTIP
+   ============================================================ */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card3);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  padding: 4px 8px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--txt2);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-base);
+  z-index: 50;
+}
+[data-tip]:hover::after { opacity: 1; }
+
+/* 58. INPUT GROUP
+   ============================================================ */
+.input-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.input-group input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  color: var(--txt);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  outline: none;
+}
+.input-group input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--indigo-subtle);
+}
+
+/* 59. TABLE
+   ============================================================ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.data-table th {
+  padding: 8px 12px;
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--txt4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 12px;
+  color: var(--txt2);
+  border-bottom: 1px solid var(--border);
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* 60. CODE BLOCK
+   ============================================================ */
+code {
+  font-family: var(--font-mono);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 2px 6px;
+  font-size: 0.875em;
+  color: var(--indigo-light);
+}
+
+/* 61. LINK
+   ============================================================ */
+a {
+  color: var(--indigo-light);
+  text-decoration: none;
+  transition: color var(--t-base);
+}
+a:hover { color: var(--violet-light); }
+
+/* 62. ANIMATIONS — KEYFRAMES
+   ============================================================ */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: var(--shadow-brand); }
+  50%       { box-shadow: 0 0 30px var(--indigo-glow); }
+}
+
+@keyframes taskDel {
+  to { opacity: 0; transform: translateX(20px) scale(0.95); height: 0; padding: 0; margin: 0; border: none; overflow: hidden; }
+}
+
+@keyframes taskAdd {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 63. MEDIA QUERIES — RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .app-body { padding: 1rem; }
+  .topbar { padding: 0.75rem 1rem; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 12px 10px; }
+  .stat-n { font-size: 22px; }
+  .filter-row { gap: 5px; }
+  .fp { padding: 4px 10px; font-size: 10px; }
+  .task { padding: 11px 12px; gap: 10px; }
+  .task-meta { display: none; }
+  .del-btn { opacity: 1; }
+  .user-chip .username { max-width: 60px; }
+  .logout-btn span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .auth-card { padding: 1.25rem; }
+  .brand-name { font-size: 18px; }
+  .stats-row { gap: 6px; }
+}
+
+/* 64. PRINT STYLES
+   ============================================================ */
+@media print {
+  body { background: #fff; color: #000; }
+  .topbar, .add-card, .filter-row { display: none; }
+  .task { border: 1px solid #ccc; break-inside: avoid; }
+  .task-text { color: #000; }
+}
+
+/* 65. HIGH CONTRAST / REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 66. DARK MODE (already dark — keeping explicit declarations)
+   ============================================================ */
+@media (prefers-color-scheme: light) {
+  /* Force dark mode regardless */
+  :root { color-scheme: dark; }
+}
+
+/* 67. MISCELLANEOUS UTILITIES
+   ============================================================ */
+.flex     { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1  { gap: 4px; }
+.gap-2  { gap: 8px; }
+.gap-3  { gap: 12px; }
+.gap-4  { gap: 16px; }
+.mt-1   { margin-top: 4px; }
+.mt-2   { margin-top: 8px; }
+.mt-3   { margin-top: 12px; }
+.mb-1   { margin-bottom: 4px; }
+.mb-2   { margin-bottom: 8px; }
+.mb-4   { margin-bottom: 16px; }
+.p-2    { padding: 8px; }
+.p-3    { padding: 12px; }
+.p-4    { padding: 16px; }
+.w-full { width: 100%; }
+.text-sm    { font-size: var(--fs-sm); }
+.text-xs    { font-size: var(--fs-xs); }
+.text-muted { color: var(--txt3); }
+.font-mono  { font-family: var(--font-mono); }
+.font-bold  { font-weight: 700; }
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hidden { display: none !important; }
+.visible { display: block; }
+
+/* 68. LOADING DOTS ANIMATION
+   ============================================================ */
+.dots span {
+  display: inline-block;
+  animation: bounce 1.2s ease infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%            { transform: translateY(-4px); }
+}
+
+/* 69. SHIMMER / SKELETON LOADER
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 0%, var(--card2) 50%, var(--card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: var(--r-sm);
+}
+@keyframes shimmer {
+  to { background-position: -200% center; }
+}
+
+/* 70. FLOATING ACTION BUTTON
+   ============================================================ */
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 52px;
+  height: 52px;
+  background: var(--grad-brand);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg), var(--shadow-brand);
+  transition: transform var(--t-spring), box-shadow var(--t-base);
+  z-index: 50;
+}
+.fab:hover {
+  transform: scale(1.08);
+  box-shadow: var(--shadow-xl), 0 8px 28px var(--indigo-glow);
+}
+.fab:active { transform: scale(0.95); }
+
+</style>
+
+<!-- ============================================================
+     HTML STRUCTURE
+     ============================================================ -->
+
+<div id="loadScreen" class="screen active">
+  <div class="page">
+    <div class="load-spinner"></div>
+    <div class="load-text">Loading TaskFlow<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+  </div>
+</div>
+
+<div id="authScreen" class="screen">
+  <div class="page">
+    <div class="login-wrap">
+      <div class="brand">
+        <div class="brand-icon"><i class="ti ti-checkbox"></i></div>
+        <div>
+          <div class="brand-name">task<span>flow</span></div>
+          <div class="brand-tagline">Stay organized</div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab active" id="tLogin" onclick="swTab('login')">Sign in</button>
+          <button class="tab" id="tSignup" onclick="swTab('signup')">Create account</button>
+        </div>
+
+        <div id="errBox" class="err-box hidden"><i class="ti ti-alert-circle"></i><span id="errMsg"></span></div>
+        <div id="okBox"  class="ok-box  hidden" id="okMsg"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginF">
+          <div class="field">
+            <label><i class="ti ti-user"></i> Username</label>
+            <div class="field-wrap">
+              <i class="ti ti-user field-icon"></i>
+              <input type="text" id="lUser" placeholder="Enter username" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"/>
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-lock"></i> Password</label>
+            <div class="field-wrap">
+              <i class="ti ti-lock field-icon"></i>
+              <input type="password" id="lPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+              <button class="eye-btn" type="button" onclick="toggleEye('lPass',this)" aria-label="Toggle password visibility"><i class="ti ti-eye"></i></button>
+            </div>
+          </div>
+          <button class="btn-main" type="button" onclick="doLogin()">
+            <i class="ti ti-login"></i> Sign in
+          </button>
+          <div class="hint">No account? <span onclick="swTab('signup')">Create one free →</span></div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupF" style="display:none">
+          <div class="field">
+            <label><i class="ti ti-user-plus"></i> Choose username</label>
+            <div class="field-wrap">
+              <i class="ti ti-user-plus field-icon"></i>
+              <input type="text" id="sUser" placeholder="yourname" autocomplete="username" onkeydown="if(event.key==='Enter')doSignup()"/>
+            </div>
+          </div>
+          <div class="field">
+            <label><i class="ti ti-lock"></i> Password</label>
+            <div class="field-wrap">
+              <i class="ti ti-lock field-icon"></i>
+              <input type="password" id="sPass" placeholder="Min. 4 characters" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSignup()" oninput="checkPwdStrength(this.value)"/>
+              <button class="eye-btn" type="button" onclick="toggleEye('sPass',this)" aria-label="Toggle password visibility"><i class="ti ti-eye"></i></button>
+            </div>
+            <div class="pwd-strength" id="pwdBars">
+              <div class="pwd-bar" id="pb1"></div>
+              <div class="pwd-bar" id="pb2"></div>
+              <div class="pwd-bar" id="pb3"></div>
+              <div class="pwd-bar" id="pb4"></div>
+            </div>
+          </div>
+          <button class="btn-main" type="button" onclick="doSignup()">
+            <i class="ti ti-user-check"></i> Create account
+          </button>
+          <div class="hint">Have an account? <span onclick="swTab('login')">Sign in →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="appScreen" class="screen">
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-icon"><i class="ti ti-checkbox"></i></div>
+        <span class="topbar-title">task<span style="color:var(--indigo-light)">flow</span></span>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="avatar" id="avtr">?</div>
+          <span class="username" id="uLabel"></span>
+        </div>
+        <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i> <span>Sign out</span></button>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <div class="welcome-header">
+        <div class="welcome-greeting">Welcome back</div>
+        <div class="welcome-name">Hello, <span id="wName">there</span> 👋</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n" id="sTot">0</div><div class="stat-l">Total</div></div>
+        <div class="stat"><div class="stat-n" id="sDone">0</div><div class="stat-l">Done</div></div>
+        <div class="stat"><div class="stat-n" id="sPend">0</div><div class="stat-l">Pending</div></div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span class="progress-text">Completion</span>
+          <span class="progress-pct" id="progPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="add-card">
+        <i class="ti ti-pencil" style="color:var(--txt4);font-size:16px;flex-shrink:0"></i>
+        <input type="text" id="nTask" placeholder="What needs to be done?"/>
+        <div class="add-divider"></div>
+        <select class="pri-sel" id="priSel">
+          <option value="high">🔴 High</option>
+          <option value="mid" selected>🟡 Mid</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <div class="add-divider"></div>
+        <button class="add-btn" onclick="addTask()"><i class="ti ti-plus"></i>Add</button>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="fp on" onclick="setF('all',this)">All</button>
+        <button class="fp" onclick="setF('pending',this)">Pending</button>
+        <button class="fp" onclick="setF('done',this)">Done</button>
+        <button class="fp" onclick="setF('high',this)">🔴 High</button>
+      </div>
+
+      <div id="taskList"></div>
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ============================================================
+   TASKFLOW JS — localStorage-based (works standalone)
+   ============================================================ */
+let cUser = null, tasks = [], filt = 'all';
+
+/* -- Screen helpers -- */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function swTab(t) {
+  document.getElementById('loginF').style.display  = t === 'login'  ? '' : 'none';
+  document.getElementById('signupF').style.display = t === 'signup' ? '' : 'none';
+  document.getElementById('tLogin').classList.toggle('active', t === 'login');
+  document.getElementById('tSignup').classList.toggle('active', t === 'signup');
+  clrMsg();
+}
+
+/* -- Message helpers -- */
+function setErr(m) {
+  const b = document.getElementById('errBox');
+  document.getElementById('errMsg').textContent = m;
+  b.classList.remove('hidden');
+  document.getElementById('okBox').classList.add('hidden');
+  b.style.animation = 'none';
+  b.offsetHeight;
+  b.style.animation = '';
+}
+function setOk(m) {
+  const b = document.getElementById('okBox');
+  b.textContent = m;
+  b.classList.remove('hidden');
+  document.getElementById('errBox').classList.add('hidden');
+}
+function clrMsg() {
+  document.getElementById('errBox').classList.add('hidden');
+  document.getElementById('okBox').classList.add('hidden');
+}
+
+/* -- Eye toggle -- */
+function toggleEye(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.querySelector('i').className = inp.type === 'password' ? 'ti ti-eye' : 'ti ti-eye-off';
+}
+
+/* -- Password strength -- */
+function checkPwdStrength(v) {
+  const bars = ['pb1','pb2','pb3','pb4'];
+  bars.forEach(b => { document.getElementById(b).className = 'pwd-bar'; });
+  const strength = v.length >= 8 ? 4 : v.length >= 6 ? 3 : v.length >= 4 ? 2 : v.length >= 1 ? 1 : 0;
+  const cls = strength >= 4 ? 'strong' : strength >= 2 ? 'medium' : 'weak';
+  for (let i = 0; i < strength; i++) {
+    document.getElementById(bars[i]).classList.add(cls);
+  }
+}
+
+/* -- Toast -- */
+function toast(msg, type = 'success') {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = `<i class="ti ti-${type === 'success' ? 'circle-check' : 'circle-x'}"></i>${msg}`;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+/* -- localStorage helpers -- */
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('tf_users') || '{}'); } catch { return {}; }
+}
+function saveUsers(u) {
+  localStorage.setItem('tf_users', JSON.stringify(u));
+}
+function getTasks(u) {
+  try { return JSON.parse(localStorage.getItem('tf_tasks_' + u) || '[]'); } catch { return []; }
+}
+function saveTasks(u, t) {
+  localStorage.setItem('tf_tasks_' + u, JSON.stringify(t));
+}
+
+/* -- Auth actions -- */
+function doSignup() {
+  const u = document.getElementById('sUser').value.trim().toLowerCase();
+  const p = document.getElementById('sPass').value;
+  if (!u || !p) return setErr('Please fill in all fields.');
+  if (u.length < 2) return setErr('Username must be at least 2 characters.');
+  if (p.length < 4) return setErr('Password must be at least 4 characters.');
+  const users = getUsers();
+  if (users[u]) return setErr('Username already taken. Try another.');
+  users[u] = { p, created: Date.now() };
+  saveUsers(users);
+  setOk('✓ Account created! Sign in now.');
+  swTab('login');
+  document.getElementById('lUser').value = u;
+}
+
+function doLogin() {
+  const u = document.getElementById('lUser').value.trim().toLowerCase();
+  const p = document.getElementById('lPass').value;
+  if (!u || !p) return setErr('Please enter your username and password.');
+  const users = getUsers();
+  if (!users[u] || users[u].p !== p) return setErr('Incorrect username or password.');
+  cUser = u;
+  localStorage.setItem('tf_sess', JSON.stringify({ u, ts: Date.now() }));
+  openApp();
+}
+
+function openApp() {
+  tasks = getTasks(cUser);
+  document.getElementById('avtr').textContent   = cUser.slice(0, 2).toUpperCase();
+  document.getElementById('uLabel').textContent  = cUser;
+  document.getElementById('wName').textContent   = cUser.charAt(0).toUpperCase() + cUser.slice(1);
+  filt = 'all';
+  document.querySelectorAll('.fp').forEach((b, i) => b.classList.toggle('on', i === 0));
+  document.getElementById('nTask').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+  render();
+  show('appScreen');
+}
+
+function doLogout() {
+  localStorage.removeItem('tf_sess');
+  cUser = null;
+  tasks = [];
+  show('authScreen');
+}
+
+/* -- Task actions -- */
+function addTask() {
+  const inp  = document.getElementById('nTask');
+  const text = inp.value.trim();
+  if (!text) { inp.focus(); return; }
+  const pri = document.getElementById('priSel').value;
+  tasks.push({
+    id:   Date.now(),
+    text,
+    done: false,
+    pri,
+    date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })
+  });
+  inp.value = '';
+  saveTasks(cUser, tasks);
+  render();
+  toast('Task added');
+}
+
+function toggle(id) {
+  tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+  saveTasks(cUser, tasks);
+  render();
+}
+
+function del(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  saveTasks(cUser, tasks);
+  render();
+  toast('Task deleted', 'error');
+}
+
+function setF(f, btn) {
+  filt = f;
+  document.querySelectorAll('.fp').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* -- Render -- */
+function render() {
+  const tot  = tasks.length;
+  const done = tasks.filter(t => t.done).length;
+  const pct  = tot ? Math.round(done / tot * 100) : 0;
+
+  const animNum = (id, val) => {
+    const el = document.getElementById(id);
+    if (el.textContent !== String(val)) {
+      el.textContent = val;
+      el.classList.remove('pop');
+      el.offsetHeight;
+      el.classList.add('pop');
+    }
+  };
+  animNum('sTot',  tot);
+  animNum('sDone', done);
+  animNum('sPend', tot - done);
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+
+  let vis = tasks;
+  if      (filt === 'done')    vis = tasks.filter(t => t.done);
+  else if (filt === 'pending') vis = tasks.filter(t => !t.done);
+  else if (filt === 'high')    vis = tasks.filter(t => t.pri === 'high');
+
+  const list = document.getElementById('taskList');
+
+  if (!vis.length) {
+    const msgs = {
+      all:     ['ti-clipboard-off',  'No tasks yet',          'Add your first task above!'],
+      pending: ['ti-circle-check',   'All caught up!',        'No pending tasks.'],
+      done:    ['ti-mood-sad',       'Nothing completed yet', 'Check off a task to see it here.'],
+      high:    ['ti-alert-triangle', 'No high-priority tasks','Add one with the 🔴 priority.']
+    };
+    const [ic, title, sub] = msgs[filt] || msgs.all;
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon"><i class="ti ${ic}"></i></div>
+        <div class="empty-title">${title}</div>
+        <div class="empty-sub">${sub}</div>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+  [...vis].reverse().forEach(t => {
+    const dotCls = t.pri === 'high' ? 'dot-high' : t.pri === 'low' ? 'dot-low' : 'dot-mid';
+    const priCls = t.pri === 'high' ? 'pri-high'  : t.pri === 'low' ? 'pri-low' : 'pri-mid';
+    const taskCls = `task pri-${t.pri}${t.done ? ' done' : ''}`;
+    const div = document.createElement('div');
+    div.className = taskCls;
+    div.innerHTML = `
+      <button class="ck" aria-label="${t.done ? 'Mark incomplete' : 'Mark complete'}">
+        <i class="ti ti-check"></i>
+      </button>
+      <span class="priority-dot ${dotCls}"></span>
+      <span class="task-text">${esc(t.text)}</span>
+      <div class="task-meta">
+        <span class="task-tag">${t.date || ''}</span>
+        <span class="pri-badge ${priCls}">${t.pri}</span>
+      </div>
+      <button class="del-btn" aria-label="Delete task"><i class="ti ti-trash"></i></button>
+    `;
+    div.querySelector('.ck').onclick     = () => toggle(t.id);
+    div.querySelector('.del-btn').onclick = () => del(t.id);
+    list.appendChild(div);
+  });
+}
+
+/* -- Init -- */
+function init() {
+  try {
+    const raw = localStorage.getItem('tf_sess');
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (Date.now() - s.ts < 7 * 86400000) {
+        const users = getUsers();
+        if (users[s.u]) { cUser = s.u; openApp(); return; }
+      }
+    }
+  } catch {}
+  show('authScreen');
+}
+
+setTimeout(init, 400);
+</script>
